@@ -1,4 +1,4 @@
-Purposeful Learning,WR-121z
-Numerical Literacy,MTH-111
-Creativity and Innovation,ART-291
-Communication and Expression,BA-450
+Purposeful Learning,   WR-121z
+ Numerical Literacy,        MTH-111
+Creativity and Innovation,        ART-291
+   Communication and Expression,   BA-450
