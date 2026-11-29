@@ -1,0 +1,7 @@
+student_id = 1234
+
+Purposeful Learning,   WR-121z,                3
+Purposeful Learning,    WR-123z,        3
+Numerical Literacy,MTH-111,                 4
+Creativity and Innovation,    ART-291,      4
+Communication and Expression,   BA-450,       4
