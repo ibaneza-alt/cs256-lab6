@@ -39,17 +39,12 @@ def audit_credits(student_bins):
     """This function will calculate the total credits that a student has in each category"""
 
     # Created a new variable dictionary that sets each gen ed category to a value of 0
-    total_credits = {
-        "Creativity and Innovation": 0,
-        "Communication and Expression": 0,
-        "Equity, Diversity, and Inclusion": 0,
-        "Inquiry and Analysis": 0,
-        "Numerical Literacy": 0,
-        "Purposeful Learning": 0,
-        "Uncategorized": 0
-    }
+    total_credits = {}
+
     # This for loop goes through each Gen Ed category in the student bins dictionary
     for category in student_bins:
+        # Initialize each category at 0
+        total_credits[category] = 0
         # Nestled for loop to go through each course tuple in category 
         for course in student_bins[category]:
             # Get the value of credits from position 1 of course
@@ -83,25 +78,34 @@ def bin_student_courses(transcript, gen_ed_mapping):
 
       return student_bins
 
-# Create a dictionary variable with all the general education categories and sample course codes
-gen_ed_categories = {
-    "Creativity and Innovation": ["ART-133", "ART-291", "ENG-105", "GSWS-210", "MUS-330", "MUS-202", "CCJ-361"],
-    "Communication and Expression": ["ARTH-204", "ARTH-205", "BA-450", "BI-130", "MUS-311", "ED-240"],
-    "Equity, Diversity, and Inclusion": ["ART-450", "ENG-214", "ES-220", "GSWS-312","MUS-205", "HE-250"],
-    "Inquiry and Analysis": ["GSWS-300", "ES-200", "ENG-280", "BI-101", "COMM-482"],
-    "Numerical Literacy": ["CS-200", "MTH-111", "CS-346", "STAT-243z", "MTH-212", "BA-420"],
-    "Purposeful Learning": ["WR-121z","WR-122z", "WR-123"]
-    }
+# Step 5) reading student transcript file
+def read_student_transcript(filename):
+    "This function will retrieve course data from a student's transcript file and organize it into a list of courses"
+    # Creating an empty list variable  named student_transcript to hold the students courses
+    student_transcript = []
+    # Opens the student transcript file in read mode and closes it when it is done
+    with open(filename, "r") as file:
+        # Loops through each line in the file
+        for line in file:
+            # Formats the messy string by removing new line characters and seperates columns by commmas
+            row = line.strip("\n").split(",")
+            # Verifies that the length of the row is at least 5
+            if len(row) >= 5:
+                # Verifies that course code, name, and credits are present
+                if row[2] != "" and row[4] != "" and row[4] != "Credits":
+                    # If course data is present, then it is appended into the empty list
+                    student_transcript.append((row[2], int(row[4])))
+    return student_transcript
 
 # Create main with sample transcript extracted from lab
 def main():
-    # The transcript will consist of messy strings that will be fixed with string methods mentioned above
-    sample_transcript = (
-        "    MTH-111, Pre-calculus, 4, COMPLETED    ",
-        "  WR-121z, Composition I, 3, Completed   ",
-        "  WR-122z,  Composition II, 3, Incomplete   ",
-        "     GSWS-210, Violence Prevention, 4, completed"
-    )
+    # # The transcript will consist of messy strings that will be fixed with string methods mentioned above
+    # sample_transcript = (
+    #     "    MTH-111, Pre-calculus, 4, COMPLETED    ",
+    #     "  WR-121z, Composition I, 3, Completed   ",
+    #     "  WR-122z,  Composition II, 3, Incomplete   ",
+    #     "     GSWS-210, Violence Prevention, 4, completed"
+    # )
 
 # Test 1) Organize courses into structured dictionaries
     # print("-" * 100)
@@ -157,37 +161,41 @@ def main():
     #     print("-" * 100)
     #     print(category, ":", student_results[category])
     # Task 5) Putting it all Together
-    large_transcript =  (
-            "CCJ-361, Juvenile Delinquency, 4, completed",
-            "MUS-202, Music of the World, 4, completed",
-            "ES-220, Environmental Justice, 4, completed",
-            "BI-130, Marine Biology, 3, completed",
-            "BI-101, General Biology, 4, completed",
-            "WR-121z, Comp I, 4, completed",
-            "MTH-212, Fundamentals of Elementary, 4, completed",
-            "BA-457, Taxation of Corps & Other Ent, 4, incomplete",
-            "BA-600, Business Masters, 4, completed",
-            "ED-240, Whole Child Development, 4, incomplete",
-            "HE-250, Health and Society I, 4, completed"
-)
-    # Calls step 4 function to organize course codes by gen ed categories
-    student_final_bins = bin_student_courses(large_transcript, gen_ed_categories)
-    print("-" * 100)
-    print("Completed Courses by Gen Ed Category")
+    # large_transcript =  (
+    #         "CCJ-361, Juvenile Delinquency, 4, completed",
+    #         "MUS-202, Music of the World, 4, completed",
+    #         "ES-220, Environmental Justice, 4, completed",
+    #         "BI-130, Marine Biology, 3, completed",
+    #         "BI-101, General Biology, 4, completed",
+    #         "WR-121z, Comp I, 4, completed",
+    #         "MTH-212, Fundamentals of Elementary, 4, completed",
+    #         "BA-457, Taxation of Corps & Other Ent, 4, incomplete",
+    #         "BA-600, Business Masters, 4, completed",
+    #         "ED-240, Whole Child Development, 4, incomplete",
+    #         "HE-250, Health and Society I, 4, completed"
+# )
+    # # Calls step 4 function to organize course codes by gen ed categories
+    # student_final_bins = bin_student_courses(large_transcript, gen_ed_categories)
+    # print("-" * 100)
+    # print("Completed Courses by Gen Ed Category")
 
-    # Loops through each category located in the organized dictionary
-    for category in student_final_bins:
-        print("-" * 100)
-        print(category, ":", student_final_bins[category])
+    # # Loops through each category located in the organized dictionary
+    # for category in student_final_bins:
+    #     print("-" * 100)
+    #     print(category, ":", student_final_bins[category])
 
-    # Call step 3 function to calculate and store the total completed credit for each gen ed category
-    credit_results = audit_credits(student_final_bins)
-    print("-" * 100)
-    print("Total Completed Credits by Gen Ed Category")
+    # # Call step 3 function to calculate and store the total completed credit for each gen ed category
+    # credit_results = audit_credits(student_final_bins)
+    # print("-" * 100)
+    # print("Total Completed Credits by Gen Ed Category")
 
-    # Loops through each category in the calculated results
-    for category in credit_results:
-        print("-" * 100)
-        print(category, ":", credit_results[category])
-
+    # # Loops through each category in the calculated results
+    # for category in credit_results:
+    #     print("-" * 100)
+    #     print(category, ":", credit_results[category])
+    # Test 6) Reading student transcript file:
+    student_transcript = read_student_transcript("Small_Student_Transcript_Sample.csv")
+     # For loop statement to improve readibility of each course in terminal
+    for course in student_transcript:
+        print(course)         
 main()
