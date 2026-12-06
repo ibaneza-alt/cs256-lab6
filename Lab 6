@@ -26,8 +26,10 @@ def get_gen_ed_category(course_code, gen_ed_mapping):
     """This function will determine which general education bin a course will be sent to"""
     # First for loop will check whether each gen ed category is actually in the gen ed mapping dictionary
     for gen_ed_category in gen_ed_mapping:
+
         # This nestled for loop will then check that each approved course code is in the gen ed mapping dictioanry
         for code in gen_ed_mapping[gen_ed_category]:
+
             # And if the course code was found within the dictionary then the gen ed category will be returned
             if course_code.upper() == code.upper():
                 return gen_ed_category
@@ -43,8 +45,10 @@ def audit_credits(student_bins):
 
     # This for loop goes through each Gen Ed category in the student bins dictionary
     for category in student_bins:
+
         # Initialize each category at 0
         total_credits[category] = 0
+
         # Nestled for loop to go through each course tuple in category 
         for course in student_bins[category]:
             # Get the value of credits from position 1 of course
@@ -67,12 +71,16 @@ def bin_student_courses(transcript, gen_ed_mapping):
 
       # Goes through each course in the transcript
       for course in transcript:
+          
           # Call step 1 to format each course string into a dictionary
           course_info = parse_course_record(course)
+
           # This will only include the completed courses 
           if course_info["status"] == "COMPLETED":
+              
               # Calls step 2 function to get category of completed course
               category = get_gen_ed_category(course_info["code"], gen_ed_mapping)
+
             # Adds course code and credits to category
               student_bins[category].append((course_info["code"], course_info["credits"]))
 
@@ -80,22 +88,58 @@ def bin_student_courses(transcript, gen_ed_mapping):
 
 # Step 5) reading student transcript file
 def read_student_transcript(filename):
-    "This function will retrieve course data from a student's transcript file and organize it into a list of courses"
+    """This function will retrieve course data from a student's transcript file and organize it into a list of courses"""
     # Creating an empty list variable  named student_transcript to hold the students courses
     student_transcript = []
     # Opens the student transcript file in read mode and closes it when it is done
     with open(filename, "r") as file:
         # Loops through each line in the file
         for line in file:
+
             # Formats the messy string by removing new line characters and seperates columns by commmas
             row = line.strip("\n").split(",")
             # Verifies that the length of the row is at least 5
             if len(row) >= 5:
+
                 # Verifies that course code, name, and credits are present
                 if row[2] != "" and row[4] != "" and row[4] != "Credits":
+
                     # If course data is present, then it is appended into the empty list
                     student_transcript.append((row[2], int(row[4])))
     return student_transcript
+
+# Step 6) reading gen ed mapping file
+def read_gen_ed_mapping(filename):
+    """This function will collect gen ed category and course code from the gen ed mapping file and organize them into a dictionary"""
+    # Create empty dictionary variable named gen ed mapping to store course data
+    gen_ed_mapping = {}
+    #Open the file in reading mode
+    with open(filename, "r") as file:
+
+        # Skip the header row
+        file.readline()
+
+        # loops through each line in the file
+        for line in file:
+            # Removes new line characters and splits columns by commas
+            row = line.strip("\n").split(",")
+
+            # Checks that the row has at least 4 folumns and that required data is present
+            if len(row) >= 4 and row[0] != "" and row [1] != "" and row[3] != "":
+                    
+                    # Gets prefix and course number from file and combines them into one string
+                    course_code = row[0].strip().upper() + "-" + row[1].strip().upper()
+
+                    # Gets gen ed category 
+                    category = row[3].strip()
+
+                    # Creates empty list if a category does not already exist
+                    if category not in gen_ed_mapping:
+                        gen_ed_mapping[category] = []
+                        
+                        # Adds course code to its bin
+                    gen_ed_mapping[category].append(course_code)
+    return gen_ed_mapping  
 
 # Create main with sample transcript extracted from lab
 def main():
@@ -193,9 +237,13 @@ def main():
     # for category in credit_results:
     #     print("-" * 100)
     #     print(category, ":", credit_results[category])
-    # Test 6) Reading student transcript file:
-    student_transcript = read_student_transcript("Small_Student_Transcript_Sample.csv")
-     # For loop statement to improve readibility of each course in terminal
-    for course in student_transcript:
-        print(course)         
+    #  Test 6) Reading student transcript file:
+    # student_transcript = read_student_transcript("Small_Student_Transcript_Sample.csv")
+    #  # For loop statement to improve readibility of each course in terminal
+    # for course in student_transcript:
+    #     print(course)    
+    # Test 7) reading gen ed mapping file:
+    gen_ed_mapping = read_gen_ed_mapping("Small_Gen_Ed_Mapping_Sample.csv")
+    for category in gen_ed_mapping:
+        print(category, gen_ed_mapping[category])
 main()
