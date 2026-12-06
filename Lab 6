@@ -103,9 +103,19 @@ def read_student_transcript(filename):
 
                 # Verifies that course code, name, and credits are present
                 if row[2] != "" and row[4] != "" and row[4] != "Credits":
+                    # Seperates course code and course name
+                    course_info = row[2].split(" - ", 1)
+                    # Collects course code
+                    code = course_info[0].strip().upper().replace(" ", "-")
+                    # Collects code name
+                    name = course_info[1].strip()
+                    # Collects credits
+                    credits = row[4]
+                    # Combines all three course data into a string
+                    course_record = code + "," + name + "," + credits + ",COMPLETED"
 
-                    # If course data is present, then it is appended into the empty list
-                    student_transcript.append((row[2], int(row[4])))
+                    # Appends course strings into list
+                    student_transcript.append(course_record)
     return student_transcript
 
 # Step 6) reading gen ed mapping file
@@ -136,10 +146,22 @@ def read_gen_ed_mapping(filename):
                     # Creates empty list if a category does not already exist
                     if category not in gen_ed_mapping:
                         gen_ed_mapping[category] = []
-                        
+
                         # Adds course code to its bin
                     gen_ed_mapping[category].append(course_code)
     return gen_ed_mapping  
+
+# Step 7) Writing gen ed bins into a file:
+def write_gen_ed_bins(student_id, course_bins):
+    """This function will write categorized student courses into a new file named after the student id"""
+    # Creates text file with student id
+    filename = str(student_id) + ".txt"
+    # Opens up student id in write mode and closes it when finished
+    with open (filename, "w") as file:
+        #Loops thhrough each category in course bin dictionary
+        for category in course_bins:
+                # Writes the category, course codes, and code into student file 
+                file.write(category + ": " + str(course_bins[category]) + "\n")
 
 # Create main with sample transcript extracted from lab
 def main():
@@ -243,7 +265,18 @@ def main():
     # for course in student_transcript:
     #     print(course)    
     # Test 7) reading gen ed mapping file:
-    gen_ed_mapping = read_gen_ed_mapping("Small_Gen_Ed_Mapping_Sample.csv")
-    for category in gen_ed_mapping:
-        print(category, gen_ed_mapping[category])
+    # gen_ed_mapping = read_gen_ed_mapping("Small_Gen_Ed_Mapping_Sample.csv")
+    # for category in gen_ed_mapping:
+    #     print(category, gen_ed_mapping[category])
+    # Test 8) writing gen ed bins in a file
+    # student_id = "12345"
+    # course_bins = {
+    #     "Numerical Literacy": [("MTH-112Z", 4), ("STAT-243Z", 4)],
+    #     "Communication & Expression": [("ES-103", 4)],
+    #     "Creativity & Innovaiton": [("CS-210", 4)],
+    #     "Purposeful Learning": [("WR-121Z", 3)],
+    #     "Uncategorized": [("CS-257", 4)]
+    # }
+
+    # write_gen_ed_bins(student_id, course_bins)
 main()

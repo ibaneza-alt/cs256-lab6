@@ -1,0 +1,5 @@
+Numerical Literacy: [('MTH-112Z', 4), ('STAT-243Z', 4)]
+Communication & Expression: [('ES-103', 4)]
+Creativity & Innovaiton: [('CS-210', 4)]
+Purposeful Learning: [('WR-121Z', 3)]
+Uncategorized: [('CS-257', 4)]
