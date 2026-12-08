@@ -279,4 +279,34 @@ def main():
     # }
 
     # write_gen_ed_bins(student_id, course_bins)
+
+    # Lab 7) Full Integration testing - user input and file processing
+    # Inform user about the rules of the program
+    print("This program ONLY accepts files in CSV format.")
+    print("Please remove commas and line breaks in individual cells before using program.")
+    print("Please remove duplicate entries from both files.")
+    print("Please seperate multiple course prefixes or numbers into individual rows.")
+    print("Please remove incompelete courses from transcript file")
+    print("Course number cells should not contain references to former course names or numbers.")
+
+    print("-" * 100)
+    transcript_filename = input("Enter filename of transcript: ")
+    
+    print("-" * 100)
+    user_choice = input("Would you like to use the default Gen Ed Mapping file? (yes/no) ")
+    if user_choice.lower() == "yes":
+        gen_ed_filename = "Full_Gen_Ed_Mapping.csv"
+    else:
+        gen_ed_filename = input("Enter the Gen Ed Mapping filename: ")
+
+    print("-" * 100)
+    student_id = input("Enter student id: ")
+    student_transcript = read_student_transcript(transcript_filename)
+    gen_ed_mapping = read_gen_ed_mapping(gen_ed_filename)
+    student_bins = bin_student_courses(student_transcript, gen_ed_mapping)
+    credit_results = audit_credits(student_bins)
+    write_gen_ed_bins(student_id, student_bins)
+    print("-" * 100)
+    print("Categorized courses have been written to " + student_id + ".txt")
+
 main()
